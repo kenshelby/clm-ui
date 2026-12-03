@@ -10,7 +10,6 @@ const Header = ({ click }) => {
             <div className="menu-icon-container" onClick={() => click()}>
                 <img className="menu-icon" src={hamburger_icon} alt="menu-icon"></img>
             </div>
-            <h2 className="header-message">Welcome</h2>
             <div className="user-profile">
                 <span className="user-profile-icon"><CircleUserRound
                     strokeWidth={1}
