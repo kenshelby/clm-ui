@@ -23,7 +23,7 @@ UI designing/planning
            - email
            - password
            - login button
-        end   
+         end   
    end       
  - Header(c)
        - logo
@@ -37,7 +37,7 @@ UI designing/planning
        - WebExtractor
        - APIExtractor
        - AccountDetails
-    end     
+   end     
  - Dashboard (c)(to be shown upon login)
         - Header
         - SideBar
