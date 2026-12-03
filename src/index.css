@@ -13,6 +13,9 @@ body,
 }
 
 .login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     height: 100vh;
     width: 100vw;
     padding: 1px;
@@ -22,8 +25,9 @@ body,
 
 @media screen and (max-width: 768px) {
     .login-page {
-        height: 100vh;
-        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         padding: 1px;
         background-color: rgb(224, 201, 245);
 
@@ -31,16 +35,16 @@ body,
 }
 
 .login-form {
-    margin-top: 200px;
+    position: relative;
     background-color: white;
-    margin-right: 100px;
-    margin-left: 500px;
     box-shadow: 2px 2px 4px gray;
     display: flex;
     flex-direction: column;
-    width: 260px;
+    align-items: center;
+    justify-content: center;
     border-radius: 5px;
-    height: 250px;
+    height: 25dvh;
+    width: 25dvh;
 }
 
 @media screen and (max-width: 768px) {
@@ -50,43 +54,50 @@ body,
         display: flex;
         flex-direction: column;
         border-radius: 5px;
-        height: 250px;
-        margin: 100px auto 0;
     }
 }
 
 .login-email {
-    margin-top: 60px;
-    margin-left: 10px;
-    margin-right: 10px;
-    padding: 5px;
+    margin: 5%;
+    padding: 2%;
+    width: 90%;
+    height: 12%;
 }
 
 @media screen and (max-width:768px) {
     .login-email {
-        margin-top: 60px;
-        margin-left: 10px;
-        margin-right: 10px;
-        padding: 5px;
+        margin: 5%;
+        padding: 2%;
+        width: 90%;
+        height: 12%;
     }
 }
 
+/* .password-container {
+    position: relative;
+} */
+
 .login-password {
-    margin: 10px;
-    padding: 5px;
+    padding: 2%;
+    margin: 5%;
+    width: 90%;
+    height: 12%;
 }
 
 @media screen and (max-width:768px) {
     .login-password {
-        margin: 10px;
-        padding: 5px;
+        margin: 5%;
+        padding: 2%;
+        width: 90%;
+        height: 12%;
     }
 }
 
 .login-button {
-    margin: 10px;
-    padding: 5px;
-    height: 35px;
+    width: 90%;
+    height: 12%;
+    padding: 2%;
+    margin: 5%;
     border: none;
     border-radius: 3px;
     background-color: rgb(146, 143, 236);
@@ -96,8 +107,9 @@ body,
     position: absolute;
     border: none;
     background: transparent;
-    right: 730px;
-    top: 306px;
+    right: 12%;
+    top: 45%;
+    cursor: pointer;
 
 }
 
@@ -106,8 +118,8 @@ body,
         position: absolute;
         border: none;
         background: transparent;
-        right: 75px;
-        top: 206px;
+        right: 13%;
+        top: 46%;
     }
 }
 
@@ -121,8 +133,6 @@ body,
     display: flex;
     position: relative;
     justify-content: space-between;
-    background-color: rgb(223, 208, 241);
-    height: 70px;
 }
 
 .user-profile {
@@ -210,6 +220,7 @@ body,
     visibility: visible;
     transform: translateX(0px);
     pointer-events: auto;
+    z-index: 1;
 }
 
 .sidebar-list {
@@ -251,18 +262,55 @@ body,
     background-color: #94969c;
 }
 
+.backdrop {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background: rgba(33, 33, 33, 0.5);
+    z-index: 5;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 .add-customer-container {
     position: relative;
     box-shadow: 2px 2px 4px gray;
     padding: 5px;
     margin: 5px;
-    height: 80vh;
+    height: 50vh;
     width: 80vh;
     display: flex;
     flex-direction: column;
     gap: 30px;
+    z-index: 5;
+    opacity: 1;
+    background-color: white;
+    border-radius: 8px;
+    animation: scaleUp 0.7s ease;
 }
 
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 
 .btn-close {
     position: absolute;
@@ -277,17 +325,35 @@ body,
     margin: 15px;
 }
 
+.form-input {
+    padding: 2px;
+    margin: 5px;
+    width: 35%;
+    height: 20%;
+}
+
+.add-customer-submit {
+    background-color: black;
+    border: none;
+    color: white;
+    width: 15%;
+    height: 18%;
+    padding: 2px;
+    margin: 2px;
+    border-radius: 5px;
+    display: block;
+}
+
 .live-customers-container {
     position: fixed;
-    right: 0;
     background: #fff;
-    border: 1px solid #eaecf0;
-    border-radius: 12px;
     width: calc(100vw - 180px);
     height: calc(100vh - 150px);
     overflow: hidden;
     font-family: Inter, sans-serif;
     color: #101828;
+    z-index: 0;
+    opacity: 1;
 }
 
 .add-customer-button {
@@ -327,4 +393,40 @@ body,
     overflow: hidden;
     font-family: Inter, sans-serif;
     color: #101828;
+}
+
+.additional-info {
+    display: flex;
+
+}
+
+.table-live {
+    padding: 5px;
+    margin: 5px;
+    height: 60%;
+    width: 99%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #c3c3c6;
+    position: absolute;
+    top: 80px;
+    z-index: 0;
+}
+
+.live-count-container {
+    padding: 5px;
+    margin: 5px;
+    border-radius: 8px;
+    width: 180px;
+    height: 70px;
+    border: 1px solid #c3c3c6;
+}
+
+.live-count-container-active {
+    padding: 5px;
+    margin: 5px;
+    border-radius: 8px;
+    width: 180px;
+    height: 70px;
+    border: 1px solid #c3c3c6;
 }
