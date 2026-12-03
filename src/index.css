@@ -347,7 +347,7 @@ body,
 .live-customers-container {
     position: fixed;
     background: #fff;
-    width: calc(100vw - 180px);
+    width: 100%;
     height: calc(100vh - 150px);
     overflow: hidden;
     font-family: Inter, sans-serif;
@@ -413,15 +413,7 @@ body,
     z-index: 0;
 }
 
-.live-count-container {
-    padding: 5px;
-    margin: 5px;
-    border-radius: 8px;
-    width: 180px;
-    height: 70px;
-    border: 1px solid #c3c3c6;
-}
-
+.live-count-container,
 .live-count-container-active {
     padding: 5px;
     margin: 5px;
