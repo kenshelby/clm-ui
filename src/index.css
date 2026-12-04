@@ -58,7 +58,7 @@ body,
 }
 
 .login-email {
-    margin: 5%;
+    margin: 2%;
     padding: 2%;
     width: 90%;
     height: 12%;
@@ -79,7 +79,7 @@ body,
 
 .login-password {
     padding: 2%;
-    margin: 5%;
+    margin: 2%;
     width: 90%;
     height: 12%;
 }
@@ -108,7 +108,7 @@ body,
     border: none;
     background: transparent;
     right: 12%;
-    top: 45%;
+    top: 42%;
     cursor: pointer;
 
 }
