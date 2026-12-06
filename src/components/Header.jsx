@@ -2,12 +2,12 @@ import { useSelector } from "react-redux";
 import { CircleUserRound } from 'lucide-react';
 import { hamburger_icon } from "../utils/constants";
 
-const Header = ({ click }) => {
+const Header = ({ click, menuRef }) => {
 
     const user = useSelector(state => state.user);
     return (
         <div className="header">
-            <div className="menu-icon-container" onClick={() => click()}>
+            <div ref={menuRef} className="menu-icon-container" onClick={() => click()}>
                 <img className="menu-icon" src={hamburger_icon} alt="menu-icon"></img>
             </div>
             <div className="user-profile">

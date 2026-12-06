@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 import { Settings } from "lucide-react";
 
-const SideBar = ({ isOpen }) => {
+const SideBar = ({ isOpen, sideBarRef }) => {
     return (
-        <div className={`sidebar-container ${isOpen ? "open" : ""}`}>
+        <div ref={sideBarRef} className={`sidebar-container ${isOpen ? "open" : ""}`}>
             <ul className="sidebar-list">
                 <Link to="live"><li className="list-items">Live</li></Link>
                 <Link to="tenant"><li className="list-items">Tenants</li></Link>
