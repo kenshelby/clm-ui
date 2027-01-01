@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import clm_api from "../utils/api";
 import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
+import { Eye, EyeOff } from 'lucide-react';
 import { addUser } from "../utils/userSlice";
 
 const Login = () => {
@@ -31,7 +32,8 @@ const Login = () => {
                 <form className="login-form" onSubmit={(e) => e.preventDefault()}>
                     <input type="email" className="login-email" placeholder="email" ref={email}></input>
                     <input type={showPassword ? "text" : "password"} className="login-password" placeholder="password" ref={password}></input>
-                    <button className="toggle-password" onClick={() => setShowPassword(prev => !prev)}>{showPassword ? "hide" : "show"}</button>
+                    <button className="toggle-password" onClick={() => setShowPassword(prev => !prev)}>{showPassword ?
+                        <EyeOff strokeWidth={1.5} size={18} /> : <Eye strokeWidth={1.5} size={18} />}</button>
                     {err && <p className="error-message">{err.message}</p>}
                     <button className="login-button" onClick={handleLogin}>login</button>
                 </form>
